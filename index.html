@@ -1,0 +1,2381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mirage Detailing - профессиональный детейлинг-центр в Минске. Химчистка салона, полировка, керамика. Озерцо, ул. Полевая 16.">
+    
+    <title>Mirage Detailing | Детейлинг-центр в Минске</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #151515;
+            --bg-card-hover: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #888888;
+            --accent: #00e5ff;
+            --accent-glow: rgba(0, 229, 255, 0.3);
+            --accent-gradient: linear-gradient(135deg, #00e5ff 0%, #00b8d4 100%);
+            --border: rgba(255, 255, 255, 0.08);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        ::selection {
+            background: var(--accent);
+            color: var(--bg-dark);
+        }
+        
+        /* ===== CUSTOM SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00b8d4;
+        }
+        
+        /* ===== CURSOR TRAIL ===== */
+        .cursor-trail {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+        
+        /* ===== LOADING SCREEN ===== */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .loader {
+            width: 100px;
+            height: 100px;
+            position: relative;
+            animation: rotate 2s linear infinite;
+        }
+        
+        .loader::before,
+        .loader::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid transparent;
+        }
+        
+        .loader::before {
+            border-top-color: var(--accent);
+            animation: spin 1.5s linear infinite;
+        }
+        
+        .loader::after {
+            border-bottom-color: var(--accent);
+            animation: spin 2s linear infinite reverse;
+        }
+        
+        @keyframes rotate {
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            margin-top: 2rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 3px;
+        }
+        
+        /* ===== TYPOGRAPHY ===== */
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); }
+        h2 { font-size: clamp(2rem, 5vw, 3rem); }
+        h3 { font-size: clamp(1.3rem, 3vw, 1.8rem); }
+        
+        p {
+            color: var(--text-secondary);
+        }
+        
+        /* ===== GLOW EFFECT ===== */
+        .glow-text {
+            text-shadow: 0 0 20px var(--accent-glow),
+                         0 0 40px var(--accent-glow);
+        }
+        
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        
+        .navbar.scrolled {
+            padding: 1rem 5%;
+            background: rgba(10, 10, 10, 0.95);
+            box-shadow: var(--shadow);
+        }
+        
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            cursor: pointer;
+            animation: glow-pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes glow-pulse {
+            0%, 100% { filter: drop-shadow(0 0 5px var(--accent-glow)); }
+            50% { filter: drop-shadow(0 0 15px var(--accent-glow)); }
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        
+        .nav-menu a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+        
+        .nav-menu a:hover {
+            color: var(--accent);
+        }
+        
+        .nav-menu a:hover::before {
+            width: 100%;
+        }
+        
+        .burger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+        
+        .burger span {
+            width: 28px;
+            height: 3px;
+            background: var(--accent);
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+        
+        .burger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+        
+        .burger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .burger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+        
+        /* ===== HERO SECTION ===== */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)),
+                        url('https://images.unsplash.com/photo-1607860108855-64acf2078ed9?q=80&w=2070') center/cover;
+            z-index: -2;
+            animation: zoom-in 20s ease-in-out infinite alternate;
+        }
+        
+        @keyframes zoom-in {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+        
+        /* Animated Grid Background */
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--accent) 1px, transparent 1px),
+                linear-gradient(90deg, var(--accent) 1px, transparent 1px);
+            background-size: 100px 100px;
+            opacity: 0.03;
+            z-index: -1;
+            animation: grid-flow 20s linear infinite;
+        }
+        
+        @keyframes grid-flow {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(100px); }
+        }
+        
+        .hero-content {
+            text-align: center;
+            padding: 0 5%;
+            max-width: 900px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid var(--accent);
+            border-radius: 50px;
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .hero-title {
+            margin-bottom: 1.5rem;
+            letter-spacing: 4px;
+            animation: slide-up 1s ease-out;
+            position: relative;
+        }
+        
+        .hero-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--accent-gradient);
+            border-radius: 2px;
+        }
+        
+        @keyframes slide-up {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            margin-bottom: 3rem;
+            animation: slide-up 1s ease-out 0.2s backwards;
+            color: var(--text-secondary);
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slide-up 1s ease-out 0.4s backwards;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: var(--bg-dark);
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px var(--accent-glow);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: var(--bg-dark);
+            transform: translateY(-3px);
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+        
+        .scroll-indicator i {
+            font-size: 2rem;
+            color: var(--accent);
+            filter: drop-shadow(0 0 10px var(--accent-glow));
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-15px); }
+            60% { transform: translateX(-50%) translateY(-8px); }
+        }
+        
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 6rem 5%;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s;
+        }
+        
+        .section-header.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .section-title {
+            margin-bottom: 1rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+        }
+        
+        /* ===== INTERACTIVE PARTICLES (3D EFFECT) ===== */
+        .particles-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.5;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+        
+        /* ===== STATS WITH COUNTER ===== */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .stat-item.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        
+        .stat-item:hover::before {
+            opacity: 0.05;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 40px var(--accent-glow);
+        }
+        
+        .stat-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 0 10px var(--accent-glow));
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+        
+        /* ===== SERVICES WITH FLIP CARDS ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 3rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .service-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .service-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.1), transparent);
+            transition: left 0.6s;
+        }
+        
+        .service-card:hover::before {
+            left: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--accent);
+            box-shadow: 0 15px 50px var(--accent-glow);
+        }
+        
+        .service-content {
+            padding: 2.5rem 2rem;
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 10px var(--accent-glow));
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .service-title {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .service-description {
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        
+        .service-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .service-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        
+        .service-features li {
+            padding: 0.6rem 0;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            transition: all 0.3s;
+        }
+        
+        .service-features li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            transition: all 0.3s;
+        }
+        
+        .service-features li:hover {
+            padding-left: 2.5rem;
+            color: var(--accent);
+        }
+        
+        .service-features li:hover::before {
+            left: 0.5rem;
+        }
+        
+        /* ===== CALCULATOR WITH ANIMATIONS ===== */
+        .calculator {
+            background: var(--bg-card);
+            padding: 3.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .calculator::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+        
+        .calculator:hover::before {
+            opacity: 1;
+        }
+        
+        .calc-section {
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .calc-section h3 {
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+        
+        .vehicle-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .vehicle-type {
+            padding: 2.5rem 2rem;
+            background: var(--bg-dark);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .vehicle-type::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .vehicle-type:hover::before,
+        .vehicle-type.selected::before {
+            opacity: 0.1;
+        }
+        
+        .vehicle-type:hover,
+        .vehicle-type.selected {
+            border-color: var(--accent);
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px var(--accent-glow);
+        }
+        
+        .vehicle-type i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .vehicle-type-name {
+            position: relative;
+            z-index: 1;
+            font-weight: 600;
+        }
+        
+        .service-options {
+            display: grid;
+            gap: 1rem;
+        }
+        
+        .service-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem;
+            background: var(--bg-dark);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .service-option:hover {
+            border-color: var(--accent);
+            transform: translateX(5px);
+        }
+        
+        .service-option input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            margin-right: 1rem;
+            cursor: pointer;
+            accent-color: var(--accent);
+        }
+        
+        .service-option.checked {
+            border-color: var(--accent);
+            background: rgba(0, 229, 255, 0.05);
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+        
+        .service-option-name {
+            flex: 1;
+            font-weight: 500;
+        }
+        
+        .service-option-price {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+        
+        .total-section {
+            padding: 3rem;
+            background: var(--bg-dark);
+            border-radius: 16px;
+            text-align: center;
+            border: 2px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .total-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--accent-glow), transparent);
+            animation: rotate 4s linear infinite;
+        }
+        
+        .total-section::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            background: var(--bg-dark);
+            border-radius: 14px;
+            z-index: 1;
+        }
+        
+        .total-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .total-label {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+        
+        .total-price {
+            font-size: 4rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            font-family: 'Space Grotesk', sans-serif;
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { filter: drop-shadow(0 0 5px var(--accent-glow)); }
+            50% { filter: drop-shadow(0 0 20px var(--accent-glow)); }
+        }
+        
+        /* ===== PRICE COMPARISON SLIDER (UNIQUE FEATURE) ===== */
+        .price-comparison {
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            max-width: 900px;
+            margin: 4rem auto;
+        }
+        
+        .comparison-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .comparison-header h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .comparison-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        
+        .comparison-card {
+            padding: 2rem;
+            background: var(--bg-dark);
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            transition: all 0.3s;
+        }
+        
+        .comparison-card.highlight {
+            border-color: var(--accent);
+            box-shadow: 0 8px 30px var(--accent-glow);
+        }
+        
+        .comparison-card h4 {
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+        
+        .comparison-card.highlight h4 {
+            color: var(--accent);
+        }
+        
+        .comparison-items {
+            list-style: none;
+        }
+        
+        .comparison-items li {
+            padding: 0.8rem 0;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .comparison-items li:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-top: 1rem;
+        }
+        
+        /* ===== WHY US WITH ICONS ===== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: all 0.4s;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .feature-item.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-10px) rotate(2deg);
+            border-color: var(--accent);
+            box-shadow: 0 15px 40px var(--accent-glow);
+        }
+        
+        .feature-icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 1.5rem;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px var(--accent-glow);
+        }
+        
+        .feature-icon i {
+            font-size: 2.5rem;
+            color: var(--bg-dark);
+        }
+        
+        .feature-title {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .feature-text {
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        
+        /* ===== CONTACT WITH HOVER EFFECTS ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 2.5rem;
+            font-size: 2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        
+        .contact-item:hover {
+            border-color: var(--accent);
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px var(--accent-glow);
+        }
+        
+        .contact-icon {
+            width: 55px;
+            height: 55px;
+            background: var(--accent-gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+        
+        .contact-icon i {
+            color: var(--bg-dark);
+            font-size: 1.5rem;
+        }
+        
+        .contact-details h4 {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .contact-details a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .contact-details a:hover {
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-link:hover {
+            background: var(--accent);
+            color: var(--bg-dark);
+            transform: translateY(-5px) rotate(360deg);
+            box-shadow: 0 8px 25px var(--accent-glow);
+        }
+        
+        .map-container {
+            height: 500px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid var(--border);
+            transition: all 0.3s;
+        }
+        
+        .map-container:hover {
+            border-color: var(--accent);
+            box-shadow: 0 8px 30px var(--accent-glow);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(1) invert(1) contrast(0.9);
+            opacity: 0.85;
+        }
+        
+        /* ===== BOOKING FORM ===== */
+        .booking-form-container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 3.5rem 3rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.7rem;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: var(--bg-dark);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .radio-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 0.7rem;
+        }
+        
+        .radio-option {
+            padding: 1.2rem;
+            background: var(--bg-dark);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .radio-option:hover,
+        .radio-option.selected {
+            border-color: var(--accent);
+            background: rgba(0, 229, 255, 0.05);
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+        
+        .radio-option input {
+            display: none;
+        }
+        
+        .radio-option i {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--accent);
+        }
+        
+        .checkbox-group label {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 1.3rem;
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+        
+        .success-message.show {
+            display: block;
+            animation: scale-in 0.5s ease-out;
+        }
+        
+        @keyframes scale-in {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .success-icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 2rem;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 30px var(--accent-glow);
+            animation: success-pulse 1s ease-out;
+        }
+        
+        @keyframes success-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .success-icon i {
+            font-size: 3rem;
+            color: var(--bg-dark);
+        }
+        
+        .success-message h3 {
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--bg-card);
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        
+        .footer-section p,
+        .footer-section a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.7rem;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        /* ===== FLOATING BUTTON ===== */
+        .floating-contact {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 999;
+        }
+        
+        .floating-btn {
+            width: 65px;
+            height: 65px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 25px var(--accent-glow);
+            transition: all 0.3s;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .floating-btn:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 8px 35px var(--accent-glow);
+        }
+        
+        .floating-btn i {
+            font-size: 1.8rem;
+            color: var(--bg-dark);
+        }
+        
+        .floating-menu {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.7rem;
+            display: none;
+            flex-direction: column;
+            gap: 0.7rem;
+            min-width: 220px;
+            box-shadow: var(--shadow);
+        }
+        
+        .floating-menu.active {
+            display: flex;
+            animation: slide-up 0.3s ease-out;
+        }
+        
+        .floating-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.2rem;
+            background: var(--bg-dark);
+            border-radius: 8px;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .floating-menu a:hover {
+            background: var(--accent);
+            color: var(--bg-dark);
+            transform: translateX(-5px);
+        }
+        
+        .floating-menu a i {
+            color: var(--accent);
+        }
+        
+        .floating-menu a:hover i {
+            color: var(--bg-dark);
+        }
+        
+        /* ===== SCROLL TO TOP ===== */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 100px;
+            width: 55px;
+            height: 55px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 999;
+        }
+        
+        .scroll-top.visible {
+            display: flex;
+        }
+        
+        .scroll-top:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 6px 25px var(--accent-glow);
+        }
+        
+        .scroll-top i {
+            color: var(--text-primary);
+            transition: color 0.3s;
+        }
+        
+        .scroll-top:hover i {
+            color: var(--bg-dark);
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                height: 100vh;
+                background: rgba(21, 21, 21, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 6rem 2rem;
+                gap: 2.5rem;
+                transition: right 0.3s;
+                border-left: 1px solid var(--border);
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .burger {
+                display: flex;
+            }
+            
+            section {
+                padding: 4rem 5%;
+            }
+            
+            .hero {
+                height: 95vh;
+            }
+            
+            .calculator,
+            .booking-form-container {
+                padding: 2rem 1.5rem;
+            }
+            
+            .stats,
+            .services-grid,
+            .contact-grid,
+            .comparison-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .floating-btn {
+                width: 60px;
+                height: 60px;
+                bottom: 1.5rem;
+                right: 1.5rem;
+            }
+            
+            .scroll-top {
+                bottom: 1.5rem;
+                right: 85px;
+                width: 50px;
+                height: 50px;
+            }
+            
+            .total-price {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-cta {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .vehicle-types,
+            .radio-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .total-price {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loader"></div>
+        <div class="loading-text">MIRAGE</div>
+    </div>
+
+    <!-- Cursor Trail -->
+    <div class="cursor-trail"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">MIRAGE</div>
+            <ul class="nav-menu">
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#calculator">Калькулятор</a></li>
+                <li><a href="#contact">Контакты</a></li>
+                <li><a href="#booking">Записаться</a></li>
+            </ul>
+            <div class="burger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background"></div>
+        <div class="grid-overlay"></div>
+        <div class="particles-container" id="heroParticles"></div>
+        <div class="hero-content">
+            <div class="hero-badge">✨ Профессиональный детейлинг</div>
+            <h1 class="hero-title glow-text">MIRAGE DETAILING</h1>
+            <p class="hero-subtitle">Превращаем уход за автомобилем в искусство</p>
+            <div class="hero-cta">
+                <a href="#booking" class="btn btn-primary">Записаться</a>
+                <a href="#calculator" class="btn btn-secondary">Рассчитать стоимость</a>
+            </div>
+        </div>
+        <div class="scroll-indicator" onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">О нас</h2>
+                <p class="section-subtitle">Профессиональный детейлинг-центр в Минске</p>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <i class="fas fa-users stat-icon"></i>
+                    <div class="stat-number" data-count="300+">0</div>
+                    <div class="stat-label">Довольно клиентов</div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-calendar-check stat-icon"></i>
+                    <div class="stat-number" data-count="3">0</div>
+                    <div class="stat-label">Года опыта</div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-award stat-icon"></i>
+                    <div class="stat-number" data-count="100">0</div>
+                    <div class="stat-label">Гарантия качества</div>
+                </div>
+            </div>
+            
+            <div class="about-text">
+                <p>Мы не просто моем машины — мы возвращаем им первозданный блеск и создаем защиту, которая служит годами. Каждый автомобиль для нас — это уникальный проект, требующий индивидуального подхода.</p>
+                <p>Наша команда использует только профессиональное оборудование и премиальную химию мировых брендов. Доверьте свой автомобиль профессионалам — почувствуйте разницу!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Наши услуги</h2>
+                <p class="section-subtitle">Профессиональная химчистка салона автомобилей</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-content">
+                        <i class="fas fa-spray-can service-icon"></i>
+                        <h3 class="service-title">Химчистка салона (легковые авто)</h3>
+                        <p class="service-description">Глубокая очистка всех элементов салона с разбором и демонтажем сидений</p>
+                        <div class="service-price">от 300 BYN</div>
+                        <ul class="service-features">
+                            <li>Полный разбор салона</li>
+                            <li>Демонтаж и чистка сидений</li>
+                            <li>Чистка потолка, ковролина</li>
+                            <li>Обработка пластика и кожи</li>
+                            <li>Устранение запахов</li>
+                            <li>Профессиональная химия</li>
+                        </ul>
+                        <a href="#booking" class="btn btn-primary">Заказать</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-content">
+                        <i class="fas fa-shuttle-van service-icon"></i>
+                        <h3 class="service-title">Химчистка салона (микроавтобусы)</h3>
+                        <p class="service-description">Комплексная химчистка салона микроавтобусов и минивэнов</p>
+                        <div class="service-price">от 435 BYN</div>
+                        <ul class="service-features">
+                            <li>Полный разбор салона</li>
+                            <li>Демонтаж всех сидений</li>
+                            <li>Увеличенная площадь обработки</li>
+                            <li>Чистка багажного отделения</li>
+                            <li>Обработка всех поверхностей</li>
+                            <li>Устранение сложных загрязнений</li>
+                        </ul>
+                        <a href="#booking" class="btn btn-primary">Заказать</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Калькулятор стоимости</h2>
+                <p class="section-subtitle">Рассчитайте стоимость детейлинга вашего автомобиля</p>
+            </div>
+            
+            <div class="calculator">
+                <div class="calc-section">
+                    <h3>Тип автомобиля</h3>
+                    <div class="vehicle-types">
+                        <div class="vehicle-type selected" data-type="car">
+                            <i class="fas fa-car"></i>
+                            <div class="vehicle-type-name">Легковой</div>
+                        </div>
+                        <div class="vehicle-type" data-type="van">
+                            <i class="fas fa-shuttle-van"></i>
+                            <div class="vehicle-type-name">Микроавтобус</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="calc-section">
+                    <h3>Дополнительные услуги</h3>
+                    <div class="service-options">
+                        <div class="service-option">
+                            <input type="checkbox" id="ceiling" data-price-car="50" data-price-van="70">
+                            <label for="ceiling" class="service-option-name">Чистка потолка</label>
+                            <span class="service-option-price" data-service="ceiling">50 BYN</span>
+                        </div>
+                        <div class="service-option">
+                            <input type="checkbox" id="trunk" data-price-car="30" data-price-van="50">
+                            <label for="trunk" class="service-option-name">Чистка багажника</label>
+                            <span class="service-option-price" data-service="trunk">30 BYN</span>
+                        </div>
+                        <div class="service-option">
+                            <input type="checkbox" id="odor" data-price-car="40" data-price-van="60">
+                            <label for="odor" class="service-option-name">Устранение запахов (озонирование)</label>
+                            <span class="service-option-price" data-service="odor">40 BYN</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="total-section">
+                    <div class="total-content">
+                        <div class="total-label">Итоговая стоимость</div>
+                        <div class="total-price" id="totalPrice">0 BYN</div>
+                        <button class="btn btn-primary" onclick="bookFromCalculator()">Записаться</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- UNIQUE FEATURE: Price Comparison -->
+            <div class="price-comparison">
+                <div class="comparison-header">
+                    <h3>💰 Сравните цены на химчистку</h3>
+                    <p>Почему выбирают Mirage Detailing</p>
+                </div>
+                <div class="comparison-cards">
+                    <div class="comparison-card">
+                        <h4>Другие центры</h4>
+                        <ul class="comparison-items">
+                            <li><span>Химчистка легковых</span> <span>450-600 BYN</span></li>
+                            <li><span>Химчистка микроавтобусов</span> <span>600-800 BYN</span></li>
+                            <li><span>Разборка салона</span> <span>+100 BYN</span></li>
+                            <li><span>Средняя цена:</span> <span>550-700 BYN</span></li>
+                        </ul>
+                    </div>
+                    <div class="comparison-card highlight">
+                        <h4>⚡ Mirage Detailing</h4>
+                        <ul class="comparison-items">
+                            <li><span>Химчистка легковых</span> <span>300 BYN</span></li>
+                            <li><span>Химчистка микроавтобусов</span> <span>435 BYN</span></li>
+                            <li><span>Разборка салона</span> <span>Включена</span></li>
+                            <li><span>Выгода:</span> <span>до 265 BYN</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section id="why-us">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Почему выбирают нас</h2>
+                <p class="section-subtitle">Наши преимущества</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-tools"></i></div>
+                    <h3 class="feature-title">Профессиональное оборудование</h3>
+                    <p class="feature-text">Используем только топовое оборудование от мировых производителей</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+                    <h3 class="feature-title">Сертифицированные мастера</h3>
+                    <p class="feature-text">Наша команда прошла международную сертификацию</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3 class="feature-title">Гарантия качества</h3>
+                    <p class="feature-text">Даем 100% гарантию на все выполненные работы</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-flask"></i></div>
+                    <h3 class="feature-title">Премиум химия</h3>
+                    <p class="feature-text">Работаем только с профессиональной автохимией</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Контакты</h2>
+                <p class="section-subtitle">Мы всегда на связи</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Свяжитесь с нами</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div class="contact-details">
+                            <h4>Телефон</h4>
+                            <a href="tel:+375298808282">+375 29 880 82 82</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <a href="mailto:mirage.detailing@mail.ru">mirage.detailing@mail.ru</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-details">
+                            <h4>Адрес</h4>
+                            <p>Озерцо, улица Полевая 16<br>5 минут от Diamond City</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                        <div class="contact-details">
+                            <h4>Режим работы</h4>
+                            <p>Пн-Вс: 9:00 - 21:00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="https://www.tiktok.com/@mirage.detailing.by" target="_blank" class="social-link"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://t.me/Mirage.Detailing_Minsk" target="_blank" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="https://www.instagram.com/mirage_detailing.minsk" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2350.123456789!2d27.5!3d53.9!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTPCsDU0JzAwLjAiTiAyN8KwMzAnMDAuMCJF!5e0!3m2!1sru!2sby!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section id="booking">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Записаться на детейлинг</h2>
+                <p class="section-subtitle">Заполните форму и мы свяжемся с вами в течение 15 минут</p>
+            </div>
+            
+            <div class="booking-form-container">
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label>Ваше имя *</label>
+                        <input type="text" id="clientName" placeholder="Введите ваше имя" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Телефон *</label>
+                        <input type="tel" id="clientPhone" placeholder="+375 (XX) XXX-XX-XX" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Марка автомобиля *</label>
+                        <input type="text" id="carBrand" list="carBrands" placeholder="Например: BMW" required>
+                        <datalist id="carBrands">
+                            <option value="Audi">
+                            <option value="BMW">
+                            <option value="Mercedes-Benz">
+                            <option value="Volkswagen">
+                            <option value="Toyota">
+                            <option value="Lexus">
+                            <option value="Porsche">
+                            <option value="Tesla">
+                            <option value="Range Rover">
+                            <option value="Volvo">
+                        </datalist>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Модель *</label>
+                        <input type="text" id="carModel" placeholder="Например: X5" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Тип автомобиля *</label>
+                        <div class="radio-options">
+                            <div class="radio-option selected" data-value="car">
+                                <input type="radio" name="vehicleType" value="car" id="typeCar" checked>
+                                <i class="fas fa-car"></i>
+                                <label for="typeCar">Легковой</label>
+                            </div>
+                            <div class="radio-option" data-value="van">
+                                <input type="radio" name="vehicleType" value="van" id="typeVan">
+                                <i class="fas fa-shuttle-van"></i>
+                                <label for="typeVan">Микроавтобус</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Услуга *</label>
+                        <select id="serviceSelect" required>
+                            <option value="">Выберите услугу</option>
+                            <option value="Химчистка салона (легковой автомобиль)">Химчистка салона (легковой автомобиль)</option>
+                            <option value="Химчистка салона (микроавтобус)">Химчистка салона (микроавтобус)</option>
+                            <option value="Химчистка + доп. услуги">Химчистка + дополнительные услуги</option>
+                            <option value="Консультация">Консультация</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Желаемая дата *</label>
+                        <input type="date" id="desiredDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Комментарий</label>
+                        <textarea id="comment" placeholder="Расскажите о состоянии автомобиля или особых пожеланиях"></textarea>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="privacyConsent" required>
+                        <label for="privacyConsent">Я согласен на обработку персональных данных</label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary submit-btn">Отправить заявку</button>
+                </form>
+                
+                <div class="success-message" id="successMessage">
+                    <div class="success-icon"><i class="fas fa-check"></i></div>
+                    <h3>Спасибо за заявку!</h3>
+                    <p>Мы свяжемся с вами в течение 15 минут</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Mirage Detailing</h4>
+                <p>Профессиональный детейлинг-центр в Минске</p>
+                <p>Превращаем уход за автомобилем в искусство</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Навигация</h4>
+                <a href="#about">О нас</a>
+                <a href="#services">Услуги</a>
+                <a href="#calculator">Калькулятор</a>
+                <a href="#contact">Контакты</a>
+                <a href="#booking">Записаться</a>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <a href="tel:+375298808282">+375 29 880 82 82</a>
+                <a href="mailto:mirage.detailing@mail.ru">mirage.detailing@mail.ru</a>
+                <p>Озерцо, ул. Полевая 16</p>
+                <p>Пн-Вс: 9:00 - 21:00</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Социальные сети</h4>
+                <a href="https://www.tiktok.com/@mirage.detailing.by" target="_blank">TikTok</a>
+                <a href="https://t.me/Mirage.Detailing_Minsk" target="_blank">Telegram</a>
+                <a href="https://www.instagram.com/mirage_detailing.minsk" target="_blank">Instagram</a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Mirage Detailing. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Contact Button -->
+    <div class="floating-contact">
+        <div class="floating-btn">
+            <i class="fas fa-comments"></i>
+        </div>
+        <div class="floating-menu">
+            <a href="tel:+375298808282"><i class="fas fa-phone"></i> Позвонить</a>
+            <a href="https://t.me/Mirage.Detailing_Minsk" target="_blank"><i class="fab fa-telegram"></i> Telegram</a>
+            <a href="https://wa.me/375298808282" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+    </div>
+
+    <!-- Scroll to Top -->
+    <div class="scroll-top">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+        // ===== TELEGRAM CONFIG =====
+        const TELEGRAM_CONFIG = {
+            botToken: '8867451303:AAGDrXImrDeQH6nNgJOw39FLP0i1RfQpogA',
+            chatId: '-5202309034'
+        };
+
+        // ===== LOADING SCREEN =====
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelector('.loading-screen').classList.add('hidden');
+            }, 1500);
+        });
+
+        // ===== CURSOR TRAIL =====
+        if (window.innerWidth > 768) {
+            const cursorTrail = document.querySelector('.cursor-trail');
+            let mouseX = 0, mouseY = 0;
+            let trailX = 0, trailY = 0;
+            
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                cursorTrail.style.opacity = '1';
+            });
+            
+            function animateTrail() {
+                trailX += (mouseX - trailX) * 0.1;
+                trailY += (mouseY - trailY) * 0.1;
+                
+                cursorTrail.style.left = trailX + 'px';
+                cursorTrail.style.top = trailY + 'px';
+                
+                requestAnimationFrame(animateTrail);
+            }
+            animateTrail();
+        }
+
+        // ===== NAVBAR SCROLL EFFECT =====
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ===== MOBILE MENU =====
+        const burger = document.querySelector('.burger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        burger.addEventListener('click', () => {
+            burger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                burger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // ===== HERO PARTICLES =====
+        const heroParticles = document.getElementById('heroParticles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            particle.style.animationDelay = Math.random() * 2 + 's';
+            
+            const keyframes = `
+                @keyframes float-${i} {
+                    0%, 100% { transform: translate(0, 0); }
+                    25% { transform: translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px); }
+                    50% { transform: translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px); }
+                    75% { transform: translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px); }
+                }
+            `;
+            const style = document.createElement('style');
+            style.textContent = keyframes;
+            document.head.appendChild(style);
+            particle.style.animation = `float-${i} ${Math.random() * 5 + 3}s ease-in-out infinite`;
+            
+            heroParticles.appendChild(particle);
+        }
+
+        // ===== SCROLL ANIMATIONS =====
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.section-header, .stat-item, .service-card, .feature-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ===== COUNTER ANIMATION =====
+        const animateCounter = (element, target) => {
+            let current = 0;
+            const increment = target / 60;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + (target === 100 ? '%' : '+');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + (target === 100 ? '%' : '+');
+                }
+            }, 30);
+        };
+        
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+                    const target = parseInt(entry.target.dataset.count);
+                    animateCounter(entry.target, target);
+                    entry.target.classList.add('counted');
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        document.querySelectorAll('.stat-number').forEach(counter => {
+            counterObserver.observe(counter);
+        });
+
+        // ===== CALCULATOR =====
+        let selectedVehicle = 'car';
+        
+        document.querySelectorAll('.vehicle-type').forEach(type => {
+            type.addEventListener('click', function() {
+                document.querySelectorAll('.vehicle-type').forEach(t => t.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedVehicle = this.dataset.type;
+                updatePrices();
+                calculateTotal();
+            });
+        });
+        
+        function updatePrices() {
+            document.querySelectorAll('.service-option').forEach(option => {
+                const checkbox = option.querySelector('input[type="checkbox"]');
+                const priceSpan = option.querySelector('.service-option-price');
+                const price = selectedVehicle === 'car' 
+                    ? checkbox.dataset.priceCar 
+                    : checkbox.dataset.priceVan;
+                priceSpan.textContent = price + ' BYN';
+            });
+        }
+        
+        document.querySelectorAll('.service-option').forEach(option => {
+            option.addEventListener('click', function(e) {
+                if (e.target.type !== 'checkbox') {
+                    const checkbox = this.querySelector('input[type="checkbox"]');
+                    checkbox.checked = !checkbox.checked;
+                }
+                this.classList.toggle('checked', this.querySelector('input').checked);
+                calculateTotal();
+            });
+        });
+        
+        function calculateTotal() {
+            let total = 0;
+            document.querySelectorAll('.service-option input:checked').forEach(checkbox => {
+                const price = selectedVehicle === 'car' 
+                    ? parseInt(checkbox.dataset.priceCar) 
+                    : parseInt(checkbox.dataset.priceVan);
+                total += price;
+            });
+            
+            const totalEl = document.getElementById('totalPrice');
+            const current = parseInt(totalEl.textContent) || 0;
+            
+            if (total !== current) {
+                animateValue(totalEl, current, total, 500);
+            }
+        }
+        
+        function animateValue(element, start, end, duration) {
+            const range = end - start;
+            const increment = range / (duration / 16);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if ((increment > 0 && current >= end) || (increment < 0 && current <= end)) {
+                    element.textContent = end + ' BYN';
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + ' BYN';
+                }
+            }, 16);
+        }
+        
+        function bookFromCalculator() {
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                const selectedServices = [];
+                document.querySelectorAll('.service-option input:checked').forEach(checkbox => {
+                    const label = checkbox.closest('.service-option').querySelector('.service-option-name').textContent;
+                    selectedServices.push(label);
+                });
+                
+                if (selectedServices.length > 0) {
+                    const vehicleRadio = selectedVehicle === 'car' ? 'typeCar' : 'typeVan';
+                    document.getElementById(vehicleRadio).checked = true;
+                    document.querySelector(`[data-value="${selectedVehicle}"]`).classList.add('selected');
+                    
+                    if (selectedServices.length === 1) {
+                        document.getElementById('serviceSelect').value = selectedServices[0];
+                    } else {
+                        document.getElementById('comment').value = 'Выбранные услуги:\n' + selectedServices.join('\n');
+                    }
+                }
+            }, 500);
+        }
+
+        // ===== PHONE MASK =====
+        const phoneInput = document.getElementById('clientPhone');
+        phoneInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.startsWith('375')) {
+                value = value.substring(3);
+            }
+            let formatted = '+375';
+            if (value.length > 0) formatted += ' (' + value.substring(0, 2);
+            if (value.length >= 2) formatted += ') ' + value.substring(2, 5);
+            if (value.length >= 5) formatted += '-' + value.substring(5, 7);
+            if (value.length >= 7) formatted += '-' + value.substring(7, 9);
+            e.target.value = formatted;
+        });
+
+        // ===== RADIO OPTIONS =====
+        document.querySelectorAll('.radio-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const radio = this.querySelector('input[type="radio"]');
+                radio.checked = true;
+                document.querySelectorAll('.radio-option').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // ===== DATE MIN =====
+        document.getElementById('desiredDate').setAttribute('min', new Date().toISOString().split('T')[0]);
+
+        // ===== FORM SUBMIT =====
+        document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('clientName').value,
+                phone: document.getElementById('clientPhone').value,
+                carBrand: document.getElementById('carBrand').value,
+                carModel: document.getElementById('carModel').value,
+                vehicleType: document.querySelector('input[name="vehicleType"]:checked').value,
+                service: document.getElementById('serviceSelect').value,
+                date: document.getElementById('desiredDate').value,
+                comment: document.getElementById('comment').value
+            };
+            
+            await sendToTelegram(formData);
+            
+            this.style.display = 'none';
+            document.getElementById('successMessage').classList.add('show');
+            
+            setTimeout(() => {
+                this.reset();
+                this.style.display = 'block';
+                document.getElementById('successMessage').classList.remove('show');
+                document.querySelectorAll('.radio-option').forEach(opt => opt.classList.remove('selected'));
+                document.querySelector('.radio-option[data-value="car"]').classList.add('selected');
+            }, 5000);
+        });
+
+        // ===== TELEGRAM =====
+        async function sendToTelegram(data) {
+            const vehicleTypeText = data.vehicleType === 'car' ? 'Легковой' : 'Микроавтобус';
+            const message = `
+🚗 НОВАЯ ЗАЯВКА С САЙТА!
+
+👤 Клиент: ${data.name}
+📞 Телефон: ${data.phone}
+🚘 Авто: ${data.carBrand} ${data.carModel}
+🚙 Тип: ${vehicleTypeText}
+🔧 Услуга: ${data.service}
+📅 Дата: ${data.date}
+💬 Комментарий: ${data.comment || 'Нет'}
+
+#новая_заявка #mirage_detailing
+            `;
+            
+            if (TELEGRAM_CONFIG.botToken !== 'ВСТАВЬ_СЮДА_ТОКЕН_БОТА' && 
+                TELEGRAM_CONFIG.chatId !== 'ВСТАВЬ_СЮДА_CHAT_ID') {
+                try {
+                    await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendMessage`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            chat_id: TELEGRAM_CONFIG.chatId,
+                            text: message
+                        })
+                    });
+                } catch (error) {
+                    console.error('Ошибка отправки в Telegram:', error);
+                }
+            }
+        }
+
+        // ===== FLOATING BUTTON =====
+        const floatingBtn = document.querySelector('.floating-btn');
+        const floatingMenu = document.querySelector('.floating-menu');
+        
+        floatingBtn.addEventListener('click', () => {
+            floatingMenu.classList.toggle('active');
+        });
+        
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.floating-contact')) {
+                floatingMenu.classList.remove('active');
+            }
+        });
+
+        // ===== SCROLL TO TOP =====
+        const scrollTop = document.querySelector('.scroll-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+        
+        scrollTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        console.log('%c🚗 Mirage Detailing', 'color: #00e5ff; font-size: 24px; font-weight: bold;');
+        console.log('%cСайт успешно загружен!', 'color: #00e5ff; font-size: 14px;');
+    </script>
+</body>
+</html>
